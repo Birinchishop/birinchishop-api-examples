@@ -67,7 +67,7 @@ The key is a **server-side secret**: read it from an environment variable (see [
 ## Rules that matter
 
 - `POST /orders` creates a **real order** — a call center phones the customer. Never send test, sample or fake orders: the account gets blocked. The examples refuse to run unless you set `CONFIRM_REAL_ORDER=yes`.
-- Submitting orders via API needs the `orders:write` scope and an account with at least 3 delivered orders (or admin approval).
+- Submitting orders via API needs the `orders:write` scope, open to every partner account (up to 50 orders a day on a new account, 500 after 3 delivered orders).
 - Always send an `Idempotency-Key` so a retry never creates a duplicate.
 - Branch on `error.code`, never on `error.message`.
 - Money is integer UZS; customer phone numbers in responses are always masked.
